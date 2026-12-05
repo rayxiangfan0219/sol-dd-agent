@@ -7,3 +7,4 @@ export * from './engine/due-diligence.js';
 export * from './engine/price-guard.js';
 export * from './mcp/create-server.js';
 export * from './types/contracts.js';
+export { createApp, type CreateAppDeps } from './server/app.js';
