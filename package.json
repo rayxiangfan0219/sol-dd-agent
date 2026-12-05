@@ -1,0 +1,53 @@
+{
+  "name": "sol-dd-agent",
+  "version": "1.0.0",
+  "description": "Solana Token Due-Diligence & Swap Price-Guard AI Agent powered by CoinGecko API, GeckoTerminal Onchain API, and Solana Mainnet RPC (MCP Server + Web Dashboard).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "sol-dd-mcp": "dist/mcp/stdio.js"
+  },
+  "scripts": {
+    "dev": "tsx src/server/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server/index.js",
+    "mcp": "tsx src/mcp/stdio.ts",
+    "mcp:dist": "node dist/mcp/stdio.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:live": "vitest run tests/live",
+    "test:all": "vitest run"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "geckoterminal",
+    "ai-agent",
+    "mcp",
+    "due-diligence",
+    "price-guard",
+    "superteam"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.4",
+    "@solana/web3.js": "^1.98.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.10",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
