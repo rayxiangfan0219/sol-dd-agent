@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#090d16">
+  <title>sol-dd-agent | Solana Research Terminal</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5h15l-3 3H3l3-3Zm-3 6h15l3 3H6l-3-3Zm3 6h15l-3 3H3l3-3Z" fill="currentColor"/></svg></span>
+        <div><strong>sol-dd-agent</strong><p>Grounded Solana Token Due-Diligence &amp; Swap Price-Guard</p></div>
+      </div>
+      <div class="status-pills">
+        <span class="pill" id="api-tier">Checking API tier…</span>
+        <span class="pill" id="mcp-status">Checking MCP…</span>
+        <a class="pill attribution" href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-band">
+    <nav class="shell tabs" aria-label="Research tools" role="tablist">
+      <button id="tab-analyze" role="tab" aria-controls="analyze" aria-selected="true">Token Due-Diligence</button>
+      <button id="tab-guard" role="tab" aria-controls="guard" aria-selected="false" tabindex="-1">Swap Price-Guard</button>
+      <button id="tab-trending" role="tab" aria-controls="trending" aria-selected="false" tabindex="-1">Trending Solana Pools</button>
+    </nav>
+  </div>
+  <main class="shell">
+    <section id="analyze" role="tabpanel" aria-labelledby="tab-analyze">
+      <div class="view-heading"><div><h1>Token Due-Diligence</h1><p>Market depth, mint permissions, and holder concentration in one report.</p></div></div>
+      <div class="card controls">
+        <form id="analyze-form" class="search">
+          <label for="query" class="sr-only">Solana symbol or SPL mint address</label>
+          <input id="query" name="query" placeholder="Solana symbol or SPL mint address" required autocomplete="off" spellcheck="false">
+          <button type="submit" class="primary">Run Due-Diligence <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="quick"><span>Quick scan</span><div id="presets" class="chips"></div></div>
+      </div>
+      <div id="analyze-status" role="status" class="feedback"></div>
+      <div id="report" class="stack"></div>
+    </section>
+    <section id="guard" role="tabpanel" aria-labelledby="tab-guard" hidden>
+      <div class="view-heading"><div><h1>Swap Price-Guard</h1><p>Compare an execution quote against live reference pricing and pool reserves.</p></div></div>
+      <div class="card controls">
+        <form id="guard-form" class="guard-form">
+          <label class="mint-field">Token Mint or Symbol<input name="mintAddress" required autocomplete="off" spellcheck="false" placeholder="e.g. JUP"></label>
+          <label>Quoted Execution Price (USD)<input name="quotedPriceUsd" required type="number" step="any" min="0" placeholder="0.00"></label>
+          <label>Trade Size (USD)<input name="tradeSizeUsd" required type="number" step="any" min="0" placeholder="250"></label>
+          <label>Max Deviation Threshold (%)<input name="maxDeviationPct" required type="number" step="any" min="0" max="50" value="2.0"></label>
+          <label>Max Price Impact Threshold (%)<input name="maxPriceImpactPct" required type="number" step="any" min="0" max="50" value="3.0"></label>
+          <button type="submit" class="primary">Evaluate Swap <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="quick">
+          <span>Demo scenarios</span>
+          <div class="chips">
+            <button type="button" data-scenario="retail">Safe Retail Swap ($250 @ market)</button>
+            <button type="button" data-scenario="stale">Stale / Bad Quote (+8% overpay)</button>
+            <button type="button" data-scenario="whale">Whale Slippage ($250k trade)</button>
+          </div>
+        </div>
+      </div>
+      <div id="guard-status" role="status" class="feedback"></div>
+      <div id="guard-result" class="stack"></div>
+    </section>
+    <section id="trending" role="tabpanel" aria-labelledby="tab-trending" hidden>
+      <div class="view-heading"><div><h1>Trending Solana Pools</h1><p>Track activity across Solana DEXs and investigate any base token.</p></div><button type="button" id="refresh">Refresh Pools</button></div>
+      <div id="trending-status" role="status" class="feedback"></div>
+      <div id="trending-result" class="stack"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <strong>sol-dd-agent</strong>
+      <div class="source-links"><a href="https://www.coingecko.com/en/api">Powered by CoinGecko API</a><a href="https://www.geckoterminal.com">On-chain DEX data by GeckoTerminal</a></div>
+    </div>
+  </footer>
+  <div id="copy-status" class="sr-only" role="status"></div>
+</body>
+</html>
